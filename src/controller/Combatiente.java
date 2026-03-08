@@ -1,4 +1,4 @@
-package logic;
+package controller;
 
 import model.Movimiento;
 import model.Pokemon;

@@ -1,4 +1,4 @@
-package logic;
+package controller;
 
 public enum tipoPokemon {
     AGUA, FUEGO, PLANTA, ELECTRICO, TIERRA,

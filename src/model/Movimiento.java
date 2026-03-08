@@ -1,6 +1,6 @@
 package model;
 
-import logic.tipoPokemon;
+import controller.tipoPokemon;
 
 public class Movimiento
 {

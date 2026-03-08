@@ -1,8 +1,8 @@
 package model;
 
-import logic.Combatiente;
-import logic.TablaEfectividad;
-import logic.tipoPokemon;
+import controller.Combatiente;
+import controller.TablaEfectividad;
+import controller.tipoPokemon;
 
 import java.util.ArrayList;
 
@@ -101,10 +101,6 @@ public class Pokemon extends  Entidad  implements Combatiente {
 
     public void setPrecision(int precision) {
         this.precision = precision;
-    }
-
-    public void Pokemon(int nivel, double experienciaActual, int puntosSaludMax, tipoPokemon tipoPokemon, String estado) {
-        // TODO: Implement logic
     }
 
     @Override

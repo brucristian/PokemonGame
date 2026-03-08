@@ -23,6 +23,9 @@ public class Mochila {
         if (inventario.containsKey(item) && inventario.get(item) > 0) {
             item.usar(objetivo);
             inventario.put(item, inventario.get(item) - 1);
+            if (inventario.get(item) <= 0) {
+                inventario.remove(item);
+            }
             System.out.println("Usaste " + item.getNombre() + " en " + objetivo.getNombre());
         } else {
             System.out.println("¡No te quedan " + item.getNombre() + "!");
