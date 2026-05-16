@@ -94,12 +94,25 @@ public class Batalla {
         vista.escribirMensaje(atacante.getNombre() + " usó " + mov.getNombre() + "!");
 
         double mult = TablaEfectividad.obtenerMultiplicador(mov.getTipo(), objetivo.getTipo());
-        int danio = (int) (mov.getPotencia() * mult);
+        
+        // Incluimos Ataque y Defensa en el cálculo (con fórmula de división como en el juego real)
+        int ataque = atacante.getEstadisticas().getAtaque();
+        int defensa = Math.max(1, objetivo.getEstadisticas().getDefensa());
+        
+        // Daño base ponderado por el ataque y la defensa
+        int danioBase = (mov.getPotencia() * ataque) / defensa; 
+        
+        // El daño final se multiplica por la efectividad (2.0x, 0.5x, etc)
+        int danio = (int) (danioBase * mult);
+        
+        // Nos aseguramos de que siempre haga al menos 1 de daño
+        danio = Math.max(1, danio);
 
         int vidaActual = objetivo.getEstadisticas().getHpMax();
         objetivo.getEstadisticas().setHpMax(Math.max(0, vidaActual - danio));
 
         if (mult > 1) vista.escribirMensaje("¡Es súper efectivo!");
+        else if (mult < 1) vista.escribirMensaje("No es muy efectivo...");
 
         actualizarGraficos(); // Redibujamos todo tras el golpe
     }
@@ -127,20 +140,24 @@ public class Batalla {
             return;
         }
 
-        List<Items> lista = new ArrayList<>(inv.keySet());
-        String[] nombres = lista.stream().map(i -> i.getNombre() + " x" + inv.get(i)).toArray(String[]::new);
+        VistaMochila dialogMochila = new VistaMochila(vista, inv);
+        dialogMochila.setVisible(true);
 
-        String seleccion = (String) JOptionPane.showInputDialog(vista, "Usa un objeto:", "MOCHILA",
-                JOptionPane.PLAIN_MESSAGE, null, nombres, nombres[0]);
+        Items itemSeleccionado = dialogMochila.getItemSeleccionado();
 
-        if (seleccion != null) {
-            // Lógica para encontrar el ítem y usarlo
-            int index = -1;
-            for(int i=0; i<nombres.length; i++) if(nombres[i].equals(seleccion)) index = i;
-
-            jugador.getMochila().usarItem(lista.get(index), jugador.getEquipo().get(0));
-            vista.escribirMensaje("Has usado " + lista.get(index).getNombre());
+        if (itemSeleccionado != null) {
+            jugador.getMochila().usarItem(itemSeleccionado, jugador.getEquipo().get(0));
+            vista.escribirMensaje("Has usado " + itemSeleccionado.getNombre());
             actualizarGraficos();
+            
+            // Pasar el turno al enemigo después de usar el objeto
+            if (!estaTerminada()) {
+                Timer timerEnemigo = new Timer(1500, e -> ejecutarTurnoEnemigo());
+                timerEnemigo.setRepeats(false);
+                timerEnemigo.start();
+            } else {
+                verificarEstadoFinal();
+            }
         }
     }
 

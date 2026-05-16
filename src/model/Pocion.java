@@ -6,14 +6,17 @@ public class Pocion extends Items {
 
     public Pocion(int puntosCuracion) {
 
-        super("Poción Estándar", "Cura " + puntosCuracion + " HP");
+        super("Pocion", "Cura " + puntosCuracion + " HP");
         this.puntosCuracion = puntosCuracion;
     }
 
     @Override
     public void aplicarEfecto(Pokemon objetivo) {
         int vidaActual = objetivo.getEstadisticas().getHpMax();
-        objetivo.getEstadisticas().setHpMax(vidaActual + puntosCuracion);
+        int vidaMaxima = objetivo.getPuntosSaludMax();
+        int nuevaVida = Math.min(vidaMaxima, vidaActual + puntosCuracion);
+        
+        objetivo.getEstadisticas().setHpMax(nuevaVida);
         System.out.println(objetivo.getNombre() + " recuperó " + puntosCuracion + " HP.");
     }
 }

@@ -1,9 +1,10 @@
 package model;
 
-public enum Estado
-{
+public enum Estado {
     Paralizado,
     Quemado,
-    Dormido;
+    Dormido,
+    Saludable;
+
 
 }

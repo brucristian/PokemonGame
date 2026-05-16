@@ -49,7 +49,7 @@ public abstract class Items
     }
 
     public void usar(Pokemon objetivo) {
-        // TODO: Implement logic
+        aplicarEfecto(objetivo);
     }
 
     public abstract void aplicarEfecto(Pokemon objetivo);
