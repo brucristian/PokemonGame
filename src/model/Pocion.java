@@ -1,6 +1,5 @@
 package model;
 
-
 public class Pocion extends Items {
     private int puntosCuracion;
 

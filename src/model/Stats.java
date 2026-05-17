@@ -18,7 +18,6 @@ public class Stats {
         this.velocidad = velocidad;
     }
 
-
     public int getHpMax() {
         return hpMax;
     }
@@ -66,6 +65,5 @@ public class Stats {
     public void setVelocidad(int velocidad) {
         this.velocidad = velocidad;
     }
-
 
 }

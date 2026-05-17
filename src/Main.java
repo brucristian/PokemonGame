@@ -5,32 +5,31 @@ import controller.TablaEfectividad;
 import model.*;
 import controller.tipoPokemon;
 import view.VentanaBatalla;
+import view.VentanaExplorarMapa;
 import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
 
-        // 1. CONFIGURACIÓN DE ATAQUES
-        Movimiento impactrueno = new Movimiento("Impactrueno", 40, 100.0, 20, 20, tipoPokemon.ELECTRICO, tipoPokemon.AGUA, 0.1);
-        Movimiento burbuja = new Movimiento("Burbuja", 40, 100.0, 20, 20, tipoPokemon.AGUA, tipoPokemon.ELECTRICO, 0.1);
 
-        // 2. CREACIÓN DE POKÉMON
+
         Stats statsPika = new Stats(100, 55, 40, 50, 50, 90);
-        Pokemon pikachu = new Pokemon(25, "Pikachu", 5, 0.0, 100, tipoPokemon.ELECTRICO, "Saludable", statsPika, Estado.Quemado, 100);
-        pikachu.getMovimientos().add(impactrueno);
+        Pokemon pikachu = new Pokemon(25, "Pikachu", 5, 0.0, 100, tipoPokemon.ELECTRICO, "Saludable", statsPika, Estado.QUEMADO, 100);
+        pikachu.getMovimientos().add(MovimientosPredefinidos.IMPACTRUENO);
 
         Stats statsSquirtle = new Stats(100, 48, 65, 50, 64, 43);
-        Pokemon squirtle = new Pokemon(7, "Squirtle", 5, 0.0, 100, tipoPokemon.AGUA, "Saludable", statsSquirtle, Estado.Paralizado, 100);
-        squirtle.getMovimientos().add(burbuja);
+        Pokemon squirtle = new Pokemon(7, "Squirtle", 5, 0.0, 100, tipoPokemon.AGUA, "Saludable", statsSquirtle, Estado.PARALIZADO, 100);
+        squirtle.getMovimientos().add(MovimientosPredefinidos.HIDROBOMBA);
 
-        // 3. PREPARAR EQUIPOS
         ArrayList<Pokemon> equipoAsh = new ArrayList<>();
-        equipoAsh.add(pikachu);
+        ListaPokemon listaGlobal = new ListaPokemon();
+        for (int i = 0; i < 6 && i < listaGlobal.getCantidad(); i++) {
+            equipoAsh.add(listaGlobal.getPokemon(i));
+        }
         Jugador ash = new Jugador(1, 1, "Ash", 0, 1000, equipoAsh);
 
-        // Añadir objetos a la mochila del jugador
-        Pocion pocion = new Pocion(20); // Cura 20 HP
-        ash.getMochila().agregarItem(pocion, 5); // Le damos 5 pociones
+        Pocion pocion = new Pocion(20); 
+        ash.getMochila().agregarItem(pocion, 5); 
 
         Antidoto anti = new Antidoto();
 
@@ -46,18 +45,13 @@ public class Main {
         equipoGary.add(squirtle);
         Enemigo gary = new Enemigo(2, "Gary", 10, 30.5, "¡No tienes oportunidad!", equipoGary);
 
-        // 4. INICIALIZAR LA VISTA (La ventana y el fondo)
-        VentanaBatalla ventana = new VentanaBatalla();
+        VentanaExplorarMapa ventanaMapa = new VentanaExplorarMapa(ash, gary, TablaEfectividad.getMatriz());
+        ventanaMapa.setVisible(true);
 
-        // 5. MATRIZ DE EFECTIVIDAD
-        double[][] tabla = TablaEfectividad.getMatriz();
-
-        // 6. LANZAR EL CONTROLADOR
-        new Batalla(ash, gary, 1, tabla, ventana);
-        
-
-        // 7. MOSTRAR EL JUEGO
-        ventana.setVisible(true);
-        ventana.setLocationRelativeTo(null); // Centra la ventana en la pantalla
+        // VentanaBatalla ventana = new VentanaBatalla();
+        // double[][] tabla = TablaEfectividad.getMatriz();
+        // new Batalla(ash, gary, 1, tabla, ventana);
+        // ventana.setVisible(true);
+        // ventana.setLocationRelativeTo(null);
     }
 }

@@ -4,6 +4,7 @@ import controller.Combatiente;
 import controller.TablaEfectividad;
 import controller.tipoPokemon;
 
+
 import java.util.ArrayList;
 
 public class Pokemon extends  Entidad  implements Combatiente {
@@ -17,8 +18,6 @@ public class Pokemon extends  Entidad  implements Combatiente {
     private Estado estadoActual;
     private int precision;
     private ArrayList<Movimiento> movimientos;
-
-
 
     public Pokemon(int id, String nombre, int nivel, double experienciaActual,
                    int puntosSaludMax, tipoPokemon tipoPokemon, String estado,
@@ -36,8 +35,6 @@ public class Pokemon extends  Entidad  implements Combatiente {
         this.precision = precision;
         this.movimientos = new ArrayList<>();
     }
-
-
 
     public int getNivel() {
         return nivel;
@@ -103,14 +100,17 @@ public class Pokemon extends  Entidad  implements Combatiente {
         this.precision = precision;
     }
 
+    public int getId() { return super.getId();
+    }
+
     @Override
     public void atacar(Movimiento mov, Pokemon objetivo) {
         System.out.println(this.nombre + " usa " + mov.getNombre() + " contra " + objetivo.getNombre());
-        // Aquí puedes meter la lógica de la TablaEfectividad que vimos
+        
     }
 
     public void evolucionar() {
-        // TODO: Implement logic
+        
     }
 
     public void recibirDanio(int cantidad) {
@@ -124,8 +124,6 @@ public class Pokemon extends  Entidad  implements Combatiente {
         if(estaDebilitado()){
             System.out.println("¡"+ this.nombre + "se ha debilitado");
         }
-
-
 
     }
 
@@ -163,4 +161,10 @@ public class Pokemon extends  Entidad  implements Combatiente {
     public boolean estaDebilitado() {
         return false;
     }
+
+    @Override
+    public String toString() {
+        return nombre + " (Lv. " + nivel + ")";
+    }
 }
+

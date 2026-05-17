@@ -12,7 +12,7 @@ public class BayaZitrus extends Items{
         int vidaMaxima = objetivo.getPuntosSaludMax();
         
         objetivo.getEstadisticas().setHpMax(Math.min(vidaMaxima, vidaActual + 10));
-        objetivo.setEstado(String.valueOf(Estado.Saludable)); // Baya Zitrus tambien cura estados
+        objetivo.setEstado(String.valueOf(Estado.NORMAL));
     }
 
 }

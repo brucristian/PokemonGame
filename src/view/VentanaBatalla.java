@@ -1,85 +1,154 @@
 package view;
 
+import Entities.Enemigo;
+
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 import java.awt.*;
 
 public class VentanaBatalla extends JFrame {
 
     private panelBatalla areaGrafica;
     private JTextArea logTexto;
-    private JButton btnAtacar, btnMochila, btnHuir;
-
+    private JButton btnAtacar, btnMochila, btnPokemon, btnHuir;
 
     private JProgressBar barraVidaJugador;
     private JProgressBar barraVidaEnemigo;
+
+    private JLabel lblNombreJugador;
+    private JLabel lblNombreEnemigo;
+
+    // Variable para almacenar la ventana de selección
+    private VentanaSeleccionPokemon ventanaSeleccion;
 
     public VentanaBatalla() {
         setTitle("Pokémon Delta Edition");
         setSize(800, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
+        setResizable(false);
 
-        // --- GRÁFICOS (EL CAMPO DE BATALLA) ---
         areaGrafica = new panelBatalla();
-        // Le damos un layout nulo o absoluto para posicionar las barras encima del fondo
         areaGrafica.setLayout(null);
         add(areaGrafica, BorderLayout.CENTER);
 
-        // --- BARRAS DE VIDA (Posicionadas sobre el fondo) ---
-        // Las creamos con rango 0 a 100
+        // Barras de vida
         barraVidaJugador = new JProgressBar(0, 100);
         barraVidaEnemigo = new JProgressBar(0, 100);
 
-        // Estilo de las barras
-        barraVidaJugador.setValue(100);
+        barraVidaJugador.setValue(89);
         barraVidaEnemigo.setValue(100);
-        barraVidaJugador.setForeground(Color.GREEN);
-        barraVidaEnemigo.setForeground(Color.GREEN);
+        barraVidaJugador.setForeground(new Color(50, 205, 50));
+        barraVidaEnemigo.setForeground(new Color(50, 205, 50));
+        barraVidaJugador.setBackground(Color.DARK_GRAY);
+        barraVidaEnemigo.setBackground(Color.DARK_GRAY);
         barraVidaJugador.setStringPainted(true);
         barraVidaEnemigo.setStringPainted(true);
 
-        // Las ubicamos manualmente para que coincidan con tu fondo PNG
-        // (Ajusta estos números según dónde estén los rectángulos de tu imagen)
-        barraVidaEnemigo.setBounds(500, 50, 150, 20); // Arriba a la derecha (Enemigo)
-        barraVidaJugador.setBounds(100, 300, 150, 20); // Abajo a la izquierda (Jugador)
+        Font barraFont = new Font("Dialog", Font.BOLD, 12);
+        barraVidaJugador.setFont(barraFont);
+        barraVidaEnemigo.setFont(barraFont);
 
+        barraVidaEnemigo.setBounds(520, 60, 180, 22);
+        barraVidaJugador.setBounds(110, 360, 180, 22);
+
+        lblNombreJugador = new JLabel("Pikachu  Lv42");
+        lblNombreEnemigo = new JLabel("Rival  Lv42");
+        lblNombreJugador.setFont(new Font("Dialog", Font.BOLD, 14));
+        lblNombreEnemigo.setFont(new Font("Dialog", Font.BOLD, 14));
+        lblNombreJugador.setForeground(Color.BLACK);
+        lblNombreEnemigo.setForeground(Color.BLACK);
+
+        lblNombreJugador.setBounds(110, 335, 150, 25);
+        lblNombreEnemigo.setBounds(520, 35, 150, 25);
+
+        areaGrafica.add(lblNombreEnemigo);
+        areaGrafica.add(lblNombreJugador);
         areaGrafica.add(barraVidaEnemigo);
         areaGrafica.add(barraVidaJugador);
 
-        // --- PANEL INFERIOR (CONTROLES) ---
+        // Panel inferior estilo 98.webp
         JPanel panelInferior = new JPanel(new GridLayout(1, 2));
         panelInferior.setPreferredSize(new Dimension(800, 150));
+        panelInferior.setBackground(new Color(224, 224, 224));
+        panelInferior.setBorder(new LineBorder(Color.BLACK, 2));
+
+        // MITAD IZQUIERDA: Cuadro de texto
+        JPanel panelTexto = new JPanel(new BorderLayout());
+        panelTexto.setBackground(new Color(224, 224, 224));
+        panelTexto.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 5));
 
         logTexto = new JTextArea();
-        logTexto.setBackground(Color.BLACK);
-        logTexto.setForeground(Color.WHITE);
+        logTexto.setBackground(Color.WHITE);
+        logTexto.setForeground(Color.BLACK);
         logTexto.setEditable(false);
         logTexto.setFont(new Font("Monospaced", Font.BOLD, 14));
-        panelInferior.add(new JScrollPane(logTexto));
+        logTexto.setBorder(new LineBorder(Color.BLACK, 2));
+        logTexto.setText("¿Qué hará Pikachu?\n");
+        logTexto.setMargin(new Insets(10, 10, 10, 10));
 
-        JPanel panelBotones = new JPanel(new GridLayout(2, 2));
+        panelTexto.add(logTexto, BorderLayout.CENTER);
+
+        // MITAD DERECHA: Botones 2x2
+        JPanel panelBotones = new JPanel(new GridLayout(2, 2, 10, 10));
+        panelBotones.setBackground(new Color(224, 224, 224));
+        panelBotones.setBorder(BorderFactory.createEmptyBorder(10, 5, 10, 10));
+
         btnAtacar = new JButton("ATACAR");
         btnMochila = new JButton("MOCHILA");
+        btnPokemon = new JButton("POKÉMON");
         btnHuir = new JButton("HUIR");
+
+        Font buttonFont = new Font("Dialog", Font.BOLD, 16);
+        Color btnBg = new Color(224, 224, 224);
+
+        for (JButton btn : new JButton[]{btnAtacar, btnMochila, btnPokemon, btnHuir}) {
+            btn.setFont(buttonFont);
+            btn.setBackground(btnBg);
+            btn.setForeground(Color.BLACK);
+            btn.setFocusPainted(false);
+            btn.setBorder(new LineBorder(Color.BLACK, 2));
+            btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
 
         panelBotones.add(btnAtacar);
         panelBotones.add(btnMochila);
+        panelBotones.add(btnPokemon);
         panelBotones.add(btnHuir);
+
+        panelInferior.add(panelTexto);
         panelInferior.add(panelBotones);
 
         add(panelInferior, BorderLayout.SOUTH);
+
+        // ========== EVENTO DEL BOTÓN POKÉMON ==========
+        // El listener ahora se asigna desde el controlador Batalla.java
+
+        setLocationRelativeTo(null);
     }
 
     public void escribirMensaje(String msg) {
-        logTexto.append("> " + msg + "\n");
+        logTexto.append(msg + "\n");
+        logTexto.setCaretPosition(logTexto.getDocument().getLength());
     }
 
-    // --- GETTERS ---
+    public void limpiarMensajes() {
+        logTexto.setText("");
+    }
+
+    public void setNombreEnemigo(String nombre) {
+        lblNombreEnemigo.setText(nombre + "  Lv42");
+    }
+
+    public void setNombreJugador(String nombre) {
+        lblNombreJugador.setText(nombre);
+    }
+
     public JButton getBtnAtacar() { return btnAtacar; }
     public JButton getBtnMochila() { return btnMochila; }
+    public JButton getBtnPokemon() { return btnPokemon; }
     public JButton getBtnHuir() { return btnHuir; }
 
-    // CORRECCIÓN: Devolvemos areaGrafica que es la que NO es null
     public panelBatalla getEscenario() {
         return areaGrafica;
     }
@@ -88,18 +157,20 @@ public class VentanaBatalla extends JFrame {
         barraVidaJugador.setValue(vidaJugador);
         barraVidaEnemigo.setValue(vidaEnemigo);
 
-        // Lógica de colores según la salud
         actualizarColorBarra(barraVidaJugador, vidaJugador);
         actualizarColorBarra(barraVidaEnemigo, vidaEnemigo);
+
+        barraVidaJugador.setString(vidaJugador + "/100");
+        barraVidaEnemigo.setString(vidaEnemigo + "/100");
     }
 
     private void actualizarColorBarra(JProgressBar barra, int vida) {
         if (vida <= 20) {
             barra.setForeground(Color.RED);
         } else if (vida <= 50) {
-            barra.setForeground(Color.YELLOW);
+            barra.setForeground(Color.ORANGE);
         } else {
-            barra.setForeground(Color.GREEN);
+            barra.setForeground(new Color(50, 205, 50));
         }
     }
 }

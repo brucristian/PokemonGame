@@ -9,35 +9,45 @@ public class  Entidad
     private int vida;
     private double velocidad ;
 
-
-
     public Entidad(int id, String nombre) {
         this.id = id;
         this.nombre = nombre;
     }
 
-
     public void moverse(double nuevaX, double nuevaY) {
-        // TODO: Implement logic
+        
     }
 
     public void renderizar() {
-        // TODO: Implement logic
+        
     }
 
     public void morir() {
-        // TODO: Implement logic
+        
     }
 
     public void Actualizar() {
-        // TODO: Implement logic
+        
     }
 
     public int getVida() {
         return 0;
     }
 
+    public int getId() {
+        return id;
+    }
+
     public void setVida(int vida) {
-        // TODO: Implement logic
+        
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 }
+

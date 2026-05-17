@@ -7,8 +7,6 @@ public abstract class Items
     private String descripcion;
     private int precio;
 
-
-
     public Items(String nombre, String nombre1) {
         this.id = id;
         this.nombre = nombre;

@@ -1,6 +1,6 @@
-// En panelBatalla.java
 package view;
 
+import controller.tipoPokemon;
 import model.Pokemon;
 import javax.swing.*;
 import java.awt.*;
@@ -8,55 +8,72 @@ import java.awt.*;
 public class panelBatalla extends JPanel {
     private Image imgFondo;
     private Pokemon pJugador, pEnemigo;
-    // Tienes que conseguir estos Sprites (PNG transparentes)
     private Image spriteJugadorEsfuerzo, spriteEnemigoFrente;
 
     public panelBatalla() {
-        // Usa null layout para poner las cosas con coordenadas exactas
         setLayout(null);
-
-        // 1. CARGAR EL FONDO (Asegúrate que esté en tu carpeta res)
         try {
-            imgFondo = new ImageIcon(getClass().getResource("/res/fondo.png")).getImage();
-
-            // Ejemplo de carga de sprites (tienes que conseguirlos)
-            spriteJugadorEsfuerzo = new ImageIcon(getClass().getResource("/res/pikachu.png")).getImage();
-            spriteEnemigoFrente = new ImageIcon(getClass().getResource("/res/squirtle.png")).getImage();
-
+            imgFondo = new ImageIcon(getClass().getResource("/res/ui/fondo.png")).getImage();
+            spriteJugadorEsfuerzo = new ImageIcon(getClass().getResource("/res/pokemon/back/pikachu.png")).getImage();
+            spriteEnemigoFrente = new ImageIcon(getClass().getResource("/res/pokemon/front/gastly.png")).getImage();
         } catch (Exception e) {
-            System.out.println("Error cargando imágenes: " + e.getMessage());
+            System.out.println("Error cargando imágenes iniciales: " + e.getMessage());
         }
     }
 
+    private Image loadImage(String folder, String... names) {
+        for (String name : names) {
+            String[] posiblesRutas = {
+                    "/res/" + folder + "/" + name,
+                    "/" + folder + "/" + name
+            };
 
+            for (String path : posiblesRutas) {
+                java.net.URL url = getClass().getResource(path);
+                if (url != null) {
+                    System.out.println(" Cargado: " + path);
+                    return new ImageIcon(url).getImage();
+                }
+            }
+        }
+        System.out.println(" No se encontró ninguna imagen en " + folder + " para los nombres dados.");
+        return null;
+    }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        if (imgFondo != null) g.drawImage(imgFondo, 0, 0, getWidth(), getHeight(), this);
 
-        // 2. DIBUJAR EL FONDO (Cubre todo el panel)
-        if (imgFondo != null) {
-            g.drawImage(imgFondo, 0, 0, getWidth(), getHeight(), this);
-        }
-
-        // 3. DIBUJAR POKÉMON EN COORDENADAS (Basado en la plantilla)
-
-        // Enemigo (Arriba a la derecha, sobre el círculo pequeño)
         if (spriteEnemigoFrente != null) {
-            g.drawImage(spriteEnemigoFrente, 480, 180, 120, 120, this);
+            g.drawImage(spriteEnemigoFrente, 480, 150, 150, 150, this);
         }
 
-        // Jugador (Abajo a la izquierda, sobre el pasto grande)
         if (spriteJugadorEsfuerzo != null) {
-            // Se dibuja un poco más grande por estar en primer plano
             g.drawImage(spriteJugadorEsfuerzo, 100, 250, 220, 220, this);
         }
     }
 
-
     public void setPokemonPaint(Pokemon jugador, Pokemon enemigo) {
         this.pJugador = jugador;
         this.pEnemigo = enemigo;
-        this.repaint();
+
+        if (jugador != null) {
+            String name = jugador.getNombre().toLowerCase();
+            Image img = loadImage();
+            // Si no encuentra el sprite usa uno por defecto en vez de quedarse con el anterior
+            this.spriteJugadorEsfuerzo = (img != null) ? img
+                    : loadImage("pokemon/back", "pikachu.png");
+        }
+
+        if (enemigo != null) {
+            String name = enemigo.getNombre().toLowerCase();
+            Image img = loadImage("pokemon/front", name + ".png", name + ".gif");
+            this.spriteEnemigoFrente = (img != null) ? img
+                    : loadImage("pokemon/front", "gastly.png");
+        }
+
+        // Forzar repaint en el hilo de Swing
+        SwingUtilities.invokeLater(this::repaint);
     }
 }

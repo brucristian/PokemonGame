@@ -9,11 +9,10 @@ public class Antidoto extends Items{
 
     @Override
     public void aplicarEfecto(Pokemon objetivo){
-        objetivo.setEstado(String.valueOf(Estado.Saludable));
+        objetivo.setEstado(String.valueOf(Estado.NORMAL));
 
         System.out.println(objetivo.getNombre() + "se ha curado problema de estado");
 
     }
-
 
 }

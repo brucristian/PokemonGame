@@ -32,19 +32,19 @@ public class Jugador  extends  Entidad
     }
 
     public void ganarExperiencia(double cantidad) {
-        // TODO: Implement logic
+        
     }
 
     public void usarHabilidad() {
-        // TODO: Implement logic
+        
     }
 
     public void actualizar() {
-        // TODO: Implement logic
+        
     }
 
     public void renderizar() {
-        // TODO: Implement logic
+        
     }
 
     public boolean capturar(Pokemon p) {
@@ -52,7 +52,7 @@ public class Jugador  extends  Entidad
     }
 
     public void cambiarPokemon(int indice ) {
-        // TODO: Implement logic
+        
     }
 
     public String getNombre() {

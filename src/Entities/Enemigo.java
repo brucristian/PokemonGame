@@ -50,26 +50,23 @@ public class Enemigo extends Entidad
     }
 
     public void atacar(Jugador p) {
-        // TODO: Implement logic
+        
     }
 
     public void actualizar() {
-        // TODO: Implement logic
+        
     }
 
     public void renderizar() {
-        // TODO: Implement logic
+        
     }
 
     public Movimiento decidirAtaque(Pokemon objetivo) {
         return null;
     }
 
-    public String getNombre() {
-        return this.nombre;
-    }
-
     public ArrayList<Pokemon> getEquipo() {
         return this.equipo;
     }
 }
+
